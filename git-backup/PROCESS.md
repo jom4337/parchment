@@ -7,34 +7,36 @@ This file tells how changes from Claude chats go into this repository. The Claud
 | Item | Value |
 |---|---|
 | Repository | `parchment` |
-| Archive top folder | `parchment/` |
-| Local clone | `~/Projects/Parchment/parchment` |
+| Archive top folder | `Parchment/` (capital P, the same as the clone folder) |
+| Local clone | `~/Projects/Parchment` (the repository root, on every machine) |
 | Remote `origin` | Private copy on the owner's own Git server |
 | Remote `github` | Public: https://github.com/jom4337/parchment |
 | Default branch | `main` |
 
 The repository is public. Everything in it is visible to everyone.
 
-The folder `~/Projects/Parchment/` around the clone is a workspace. Its files stay outside the repository: `tools/`, `ruleset-dco.json`, `release-X.Y.Z/`, `release-notes-vX.Y.Z.md`, and the guide.
+`repo-sync.sh` takes the archive top folder from the clone folder name, and the check is case-sensitive. So the top folder is `Parchment/`, not the repository name `parchment`. Git URLs ignore case.
+
+The workspace files stay outside the repository, in `~/Projects/Parchment-workspace/`: `tools/`, `ruleset-dco.json`, `release-X.Y.Z/`, `release-notes-vX.Y.Z.md`, and the guide.
 
 ## Process
 
-1. Claude delivers an archive named `parchment-<area>-<topic>.tar.gz`. Every path in it starts with `parchment/`.
+1. Claude delivers an archive named `parchment-<area>-<topic>.tar.gz`. Every path in it starts with `Parchment/`.
 2. Claude gives the repository path of each file in the archive.
 3. The owner runs the dry run, compares it with the counts that Claude gives, and then runs `--go`.
 4. `--go` commits, pushes to `origin`, and then pushes to `github`.
 
 ```zsh
-cd ~/Projects/Parchment/parchment && git status -sb         # must be clean
-REPO_DIR=~/Projects/Parchment/parchment ~/bin/repo-sync.sh ~/Downloads/<archive>          # dry run
-REPO_DIR=~/Projects/Parchment/parchment ~/bin/repo-sync.sh ~/Downloads/<archive> --go
+cd ~/Projects/Parchment && git status -sb         # must be clean
+REPO_DIR=~/Projects/Parchment ~/bin/repo-sync.sh ~/Downloads/<archive>          # dry run
+REPO_DIR=~/Projects/Parchment ~/bin/repo-sync.sh ~/Downloads/<archive> --go
 ```
 
 Archive rules:
 
-- One top folder: `parchment/`. Paths are relative to the repository root. No `/` at the start and no `..`.
+- One top folder: `Parchment/`. Paths are relative to the repository root. No `/` at the start and no `..`.
 - A partial archive is correct. Files that are not in the archive stay as they are.
-- To move or rename a file, add the new path and list the old path in `parchment/.repo-sync/delete.txt`.
+- To move or rename a file, add the new path and list the old path in `Parchment/.repo-sync/delete.txt`.
 - No symbolic links.
 
 Commits on `main` must have a `Signed-off-by` line (DCO, see `CONTRIBUTING.md`). Pull requests into `main` need the `dco` check to pass. The owner can push directly.
@@ -42,7 +44,7 @@ Commits on `main` must have a `Signed-off-by` line (DCO, see `CONTRIBUTING.md`).
 For a change that the owner makes by hand:
 
 ```zsh
-cd ~/Projects/Parchment/parchment
+cd ~/Projects/Parchment
 git add <path>
 git commit -s -m "<area>: <what>"
 git push origin main && git push github main
