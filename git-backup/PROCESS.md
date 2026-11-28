@@ -1,6 +1,6 @@
 # Git backup process
 
-This file tells how changes from Claude chats go into this repository. The Claude project keeps the same text as `git-backup-status.md`.
+This file tells how changes from Claude chats go into this repository. The Claude project "Bespoke Software" holds several repositories. It keeps the same text as `parchment-git-backup-status.md`. Only the Parchment chats use it.
 
 ## Repository
 
