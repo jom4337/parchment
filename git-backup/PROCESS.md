@@ -39,7 +39,13 @@ Archive rules:
 - To move or rename a file, add the new path and list the old path in `Parchment/.repo-sync/delete.txt`.
 - No symbolic links.
 
-Commits on `main` must have a `Signed-off-by` line (DCO, see `CONTRIBUTING.md`). Pull requests into `main` need the `dco` check to pass. The owner can push directly.
+Commits on `main` must have a `Signed-off-by` line (DCO, see `CONTRIBUTING.md`). `repo-sync.sh` adds it when the clone has this setting. Run it one time on each machine, and check that the dry run shows `Sign-off: yes`:
+
+```zsh
+git -C ~/Projects/Parchment config repo-sync.signoff true
+```
+
+Pull requests into `main` need the `dco` check to pass. The owner can push directly.
 
 For a change that the owner makes by hand:
 
