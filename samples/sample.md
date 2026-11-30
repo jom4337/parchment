@@ -72,6 +72,14 @@ A fence with no language shows as plain text.
 | Browser | Any             |       260 KB | Open `parchment.html`       |
 | App     | macOS, Linux, Windows | 200 MB | Live reload, file association |
 
+The right column below must wrap. It must not go off the page.
+
+| Step | Command or path |
+| ---- | --------------- |
+| Open the config file | `~/Library/Application/Support/local.parchment.reader/settings/preferences.json` |
+| Run the backup | `./git-backup/repo-sync.sh --remote=git@github.com:example/parchment-backup.git --sign-off --verbose` |
+| Read the release notes | https://github.com/example/parchment/releases/tag/v1.4.0-very-long-release-name-for-testing |
+
 ## Image
 
 ![A sample image next to this file](sample.png)
